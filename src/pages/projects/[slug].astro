@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import Icon from '../../components/Icon.astro';
 import { projects, type Project } from '../../data/content';
+import { sitePath } from '../../utils/urls';
 
 export function getStaticPaths() {
   return projects.map((project, index) => ({
@@ -16,7 +17,7 @@ const { project, next } = Astro.props;
 ---
 <Base title={project.title} description={project.summary} image={project.cover.src} imageAlt={project.cover.alt} noindex={project.status === 'concept'}>
   <article class:list={['wrap', 'detail', `detail-${project.layout}`]}>
-    <a class="text-link back-link" href="/projects/"><Icon name="back" size={17} /> All projects</a>
+    <a class="text-link back-link" href={sitePath('/projects/')}><Icon name="back" size={17} /> All projects</a>
     <header class="detail-header">
       <p class="eyebrow section-label"><span></span>{project.category}{project.status === 'concept' && <> · Project concept</>}</p>
       <h1>{project.title}</h1>
@@ -41,7 +42,7 @@ const { project, next } = Astro.props;
     </div>
     {project.gallery && project.gallery.length > 0 && <div class="detail-gallery"><Gallery items={project.gallery} title={project.status === 'concept' ? 'Image studies' : 'Project images'} /></div>}
     {next.slug !== project.slug && (
-      <a class="detail-next" href={`/projects/${next.slug}/`}>
+      <a class="detail-next" href={sitePath(`/projects/${next.slug}/`)}>
         <span class="eyebrow">Next project</span>
         <span>{next.title}</span>
         <Icon name="diagonal" size={30} />

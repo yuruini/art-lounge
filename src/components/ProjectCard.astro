@@ -1,12 +1,13 @@
 ---
 import type { Project } from '../data/content';
 import Icon from './Icon.astro';
+import { sitePath } from '../utils/urls';
 
 interface Props { project: Project }
 const { project } = Astro.props;
 ---
 <article class="project-card" data-category={project.category}>
-  <a href={`/projects/${project.slug}/`} class="project-link">
+  <a href={sitePath(`/projects/${project.slug}/`)} class="project-link">
     <div class="art-window">
       <img src={project.cover.src} alt={project.cover.alt} width={project.cover.width} height={project.cover.height} loading="lazy" decoding="async" />
     </div>

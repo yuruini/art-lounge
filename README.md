@@ -14,11 +14,13 @@ npm run build
 npm run preview
 ```
 
-The production build writes to `dist/`. Serve that directory from the root of a static host and configure the host to serve `404.html` for missing routes.
+The production build writes to `dist/`. Configure your static host to serve `404.html` for missing routes.
 
 ## Publishing and inquiries
 
-Set `PUBLIC_SITE_URL` in your shell or hosting build environment to the site's production origin before building. This supplies absolute canonical and social sharing URLs.
+Pushes to `main` deploy to [GitHub Pages](https://yuruini.github.io/art-lounge/) through the Pages workflow. It reads the origin and base path from GitHub. Set the contact settings below as repository Actions variables if needed.
+
+For other static hosts, set `PUBLIC_SITE_URL` in the build environment to the production origin for absolute canonical and social sharing URLs. Set `PUBLIC_BASE_PATH` if the site runs under a path such as `/art-lounge`.
 
 Copy `.env.example` to `.env` for local contact configuration or provide the same settings through the hosting build environment.
 

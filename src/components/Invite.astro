@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { sitePath } from '../utils/urls';
 ---
 <section class="invite" aria-labelledby="invite-title">
   <div class="wrap invite-inner">
@@ -9,7 +10,7 @@ import Icon from './Icon.astro';
     </div>
     <div class="invite-action">
       <p>We’re open to ideas from artists, institutions, spaces, and people working across disciplines.</p>
-      <a class="button button-dark" href="/collaborate/">Explore collaboration <Icon name="diagonal" /></a>
+      <a class="button button-dark" href={sitePath('/collaborate/')}>Explore collaboration <Icon name="diagonal" /></a>
     </div>
   </div>
 </section>

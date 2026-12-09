@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Gallery from '../../components/Gallery.astro';
 import Icon from '../../components/Icon.astro';
 import { programs, programDate, type Program } from '../../data/content';
+import { sitePath } from '../../utils/urls';
 
 export function getStaticPaths() {
   return programs.map((program) => ({ params: { slug: program.slug }, props: { program } }));
@@ -13,7 +14,7 @@ const calendar = programDate(program.date);
 ---
 <Base title={program.title} description={program.summary} image={program.cover.src} imageAlt={program.cover.alt} noindex={program.status === 'concept'}>
   <article class="wrap detail detail-split event-detail">
-    <a class="text-link back-link" href={program.phase === 'past' ? '/events/#past' : '/events/'}><Icon name="back" size={17} /> What’s on</a>
+    <a class="text-link back-link" href={sitePath(program.phase === 'past' ? '/events/#past' : '/events/')}><Icon name="back" size={17} /> What’s on</a>
     <header class="detail-header">
       <p class="eyebrow section-label"><span></span>{program.category}{program.status === 'concept' && <> · {program.phase === 'past' ? 'Sample archive entry' : 'Program concept'}</>}</p>
       <h1>{program.title}</h1>

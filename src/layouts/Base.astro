@@ -6,6 +6,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import { sitePath } from '../utils/urls';
 
 interface Props {
   title?: string;
@@ -16,7 +17,7 @@ interface Props {
 }
 const { title, description = site.description, image = site.socialImage, imageAlt = site.socialImageAlt, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — Independent Art & Culture`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+const canonical = Astro.site && !noindex ? new URL(Astro.url.pathname, Astro.site) : undefined;
 const socialImage = Astro.site ? new URL(image, Astro.site) : image;
 ---
 <!doctype html>
@@ -27,7 +28,7 @@ const socialImage = Astro.site ? new URL(image, Astro.site) : image;
     <meta name="theme-color" content="#f5f3eb" />
     <meta name="description" content={description} />
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={sitePath('/favicon.svg')} />
     {canonical && <link rel="canonical" href={canonical} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />

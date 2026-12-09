@@ -2,6 +2,7 @@
 import { site } from '../data/site';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
+import { sitePath } from '../utils/urls';
 ---
 <footer class="site-footer">
   <div class="wrap footer-inner">
@@ -11,7 +12,7 @@ import Wordmark from './Wordmark.astro';
         <p>{site.description}</p>
       </div>
       <nav aria-label="Footer navigation">
-        {site.navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+        {site.navigation.map(({ href, label }) => <a href={sitePath(href)}>{label}</a>)}
       </nav>
     </div>
     <div class="footer-bottom">

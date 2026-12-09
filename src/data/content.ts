@@ -1,3 +1,5 @@
+import { sitePath } from '../utils/urls';
+
 export interface Artwork {
   src: string;
   srcset?: string;
@@ -37,7 +39,7 @@ export interface Program extends Story {
 }
 
 function artwork(name: string, alt: string, width: number, height: number, caption: string): Artwork {
-  return { src: `/artwork/${name}.webp`, alt, width, height, caption };
+  return { src: sitePath(`/artwork/${name}.webp`), alt, width, height, caption };
 }
 
 export const encounter: Artwork = {
@@ -45,7 +47,7 @@ export const encounter: Artwork = {
     'encounter', 'A dense black mesh folds into overlapping loops on a vermilion ground.', 1100, 880,
     'Encounter Study · Art Lounge visual identity',
   ),
-  srcset: '/artwork/encounter-640.webp 640w, /artwork/encounter.webp 1100w',
+  srcset: `${sitePath('/artwork/encounter-640.webp')} 640w, ${sitePath('/artwork/encounter.webp')} 1100w`,
 };
 const softStructures = artwork(
   'soft-structures', 'Fine ivory lines loop into layered arcs against an olive-black ground.', 960, 640,

@@ -4,6 +4,7 @@ const site = process.env.PUBLIC_SITE_URL;
 
 export default defineConfig({
   ...(site ? { site } : {}),
+  base: process.env.PUBLIC_BASE_PATH || '/',
   trailingSlash: 'always',
   devToolbar: { enabled: false },
   env: {

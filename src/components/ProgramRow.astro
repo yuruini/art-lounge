@@ -1,13 +1,14 @@
 ---
 import { programDate, type Program } from '../data/content';
 import Icon from './Icon.astro';
+import { sitePath } from '../utils/urls';
 
 interface Props { program: Program; showArtwork?: boolean }
 const { program, showArtwork = false } = Astro.props;
 const date = programDate(program.date);
 ---
 <article class:list={['program', showArtwork && 'program-with-art']}>
-  <a href={`/events/${program.slug}/`} class="program-row">
+  <a href={sitePath(`/events/${program.slug}/`)} class="program-row">
     {showArtwork && (
       <div class="program-thumb art-window">
         <img src={program.cover.src} alt={program.cover.alt} width={program.cover.width} height={program.cover.height} loading="lazy" decoding="async" />

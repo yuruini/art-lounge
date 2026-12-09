@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Invite from '../components/Invite.astro';
 import { encounter } from '../data/content';
+import { sitePath } from '../utils/urls';
 
 const description = 'Art Lounge is an independent platform for contemporary art, shared inquiry, and creative encounters.';
 ---
@@ -25,7 +26,7 @@ const description = 'Art Lounge is an independent platform for contemporary art,
       <h2 id="approach-title">Work begins with <em>a question.</em></h2>
       <p>What changes when artistic practices share a room, a material, or a public? Art Lounge exists to give questions like that somewhere to go. A project might take the form of an installation, a workshop, an exchange between artists, or a conversation that stays open after the room empties.</p>
       <p>We’re building a platform for work that develops through contact. That means making time for research and unfinished ideas, finding the right conditions for each project, and welcoming the people who can help it take shape.</p>
-      <a class="text-link" href="/projects/">Explore the projects <Icon name="diagonal" size={17} /></a>
+      <a class="text-link" href={sitePath('/projects/')}>Explore the projects <Icon name="diagonal" size={17} /></a>
     </div>
   </section>
   <Invite />
