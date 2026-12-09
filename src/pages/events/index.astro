@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProgramRow from '../../components/ProgramRow.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import { programs } from '../../data/content';
+
+const upcoming = programs.filter((program) => program.phase === 'upcoming')
+  .sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
+const past = programs.filter((program) => program.phase === 'past')
+  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+const description = 'Exhibitions, workshops, and gatherings from Art Lounge.';
+---
+<Base title="What’s On" description={description}>
+  <PageIntro label="The program" title="What’s" accent="on." description={description} />
+  <nav class="wrap program-navigation" aria-label="Program sections">
+    <a class="text-link" href="#upcoming">Upcoming</a>
+    <a class="text-link" href="#past">Past programs</a>
+  </nav>
+  <section class="wrap section program-index" id="upcoming" aria-labelledby="upcoming-title">
+    <SectionHeading label="Calendar" title="Upcoming" id="upcoming-title" />
+    {!upcoming.some((program) => program.date) && <p class="section-description">Dates and venues will appear here as programs are confirmed. Explore the formats in development below.</p>}
+    <div class="program-list">
+      {upcoming.map((program) => <ProgramRow program={program} showArtwork />)}
+    </div>
+  </section>
+  <section class="section program-past" id="past" aria-labelledby="past-title">
+    <div class="wrap">
+      <SectionHeading label="Documentation" title="Past programs" id="past-title" />
+      {!past.some((program) => program.status === 'published') && <p class="section-description">The archive will document completed programs. This sample entry shows how that record will take shape.</p>}
+      <div class="program-list">
+        {past.map((program) => <ProgramRow program={program} showArtwork />)}
+      </div>
+    </div>
+  </section>
+</Base>

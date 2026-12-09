@@ -1,0 +1,19 @@
+---
+interface Props {
+  name: 'arrow' | 'diagonal' | 'down' | 'back' | 'expand' | 'close' | 'menu';
+  size?: number;
+}
+const { name, size = 20 } = Astro.props;
+const paths = {
+  arrow: 'M3.5 10h12.75m-5.5-5.5 5.5 5.5-5.5 5.5',
+  diagonal: 'M5 15 15 5M5 5h10v10',
+  down: 'M10 3.5v12.75m-5.5-5.5 5.5 5.5 5.5-5.5',
+  back: 'M16.5 10H3.75m5.5 5.5L3.75 10l5.5-5.5',
+  expand: 'M3.5 8V3.5H8m4 0h4.5V8m0 4v4.5H12m-4 0H3.5V12',
+  close: 'm4.5 4.5 11 11m0-11-11 11',
+  menu: 'M3 7h14M3 13h14',
+};
+---
+<svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+  <path d={paths[name]}></path>
+</svg>

@@ -1,0 +1,58 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+
+const pathname = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <Wordmark />
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-navigation" hidden>
+      <span>Menu</span>
+      <span class="menu-open"><Icon name="menu" /></span>
+      <span class="menu-close"><Icon name="close" /></span>
+    </button>
+    <nav id="site-navigation" class="site-nav" aria-label="Main navigation">
+      {site.navigation.map(({ label, href }) => (
+        <a href={href}
+          aria-current={pathname === href ? 'page' : pathname.startsWith(href) ? 'location' : undefined}
+          class:list={[href === '/collaborate/' && 'nav-cta']}>
+          {label}
+          {href === '/collaborate/' && <Icon name="diagonal" size={16} />}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#site-navigation');
+  const mobile = window.matchMedia('(max-width: 680px)');
+
+  if (toggle && nav) {
+    function setOpen(open: boolean) {
+      if (!toggle || !nav) return;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.querySelector('span')!.textContent = open ? 'Close' : 'Menu';
+      nav.hidden = mobile.matches && !open;
+    }
+
+    function syncMenu() {
+      if (!toggle) return;
+      toggle.hidden = !mobile.matches;
+      setOpen(false);
+    }
+
+    mobile.addEventListener('change', syncMenu);
+    syncMenu();
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Invite from '../components/Invite.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProgramRow from '../components/ProgramRow.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import { encounter, projects, programs } from '../data/content';
+
+const selected = projects.filter((project) => project.selected);
+const archive = projects.filter((project) => project.archive);
+const upcoming = programs.filter((program) => program.phase === 'upcoming');
+---
+<Base>
+  <section class="wrap hero" aria-labelledby="home-title">
+    <div class="hero-copy">
+      <p class="eyebrow section-label"><span></span>Independent Art &amp; Culture</p>
+      <h1 id="home-title">Art is a<br />place to<br /><em>meet.</em></h1>
+      <p class="hero-description">Art Lounge brings artists, ideas, and audiences together through contemporary art and shared inquiry.</p>
+      <a href="/projects/" class="button button-dark">Explore projects <Icon name="diagonal" size={18} /></a>
+    </div>
+    <figure class="hero-figure">
+      <img src={encounter.src} srcset={encounter.srcset}
+        sizes="(max-width: 680px) 92vw, (max-width: 1450px) 54vw, 735px" alt={encounter.alt}
+        width={encounter.width} height={encounter.height} fetchpriority="high" />
+      <figcaption class="eyebrow"><span>Encounter Study</span><span>Art Lounge visual identity</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap section selected-section" aria-labelledby="selected-title">
+    <SectionHeading label="The work" title="Selected" accent="projects." id="selected-title"
+      link={{ href: '/projects/', label: 'View all projects' }} />
+    <div class="project-grid selected-grid">
+      {selected.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section program-section" aria-labelledby="program-title">
+    <div class="wrap">
+      <SectionHeading label="The program" title="What’s" accent="on." id="program-title"
+        link={{ href: '/events/', label: 'View the program' }} />
+      <p class="section-description">Exhibitions, workshops, and gatherings in development.</p>
+      <div class="program-list">
+        {upcoming.map((program) => <ProgramRow program={program} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section archive-section" aria-labelledby="archive-title">
+    <SectionHeading label="The archive" title="From the" accent="archive." id="archive-title"
+      link={{ href: '/projects/#archive', label: 'Explore the archive' }} />
+    <p class="section-description">Sample entries for a growing record of projects and activities.</p>
+    <div class="archive-links">
+      {archive.map((project) => (
+        <a href={`/projects/${project.slug}/`}>
+          <span class="eyebrow">{project.category}</span>
+          <h3>{project.title}</h3>
+          <Icon name="diagonal" />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="about-strip" aria-labelledby="home-about-title">
+    <div class="wrap about-strip-inner">
+      <p class="eyebrow section-label"><span></span>About Art Lounge</p>
+      <div>
+        <h2 id="home-about-title">A place for ideas <em>in process.</em></h2>
+        <p>We make room for artistic practices to meet, develop, and find a public. The work can begin with a room, a material, or a question worth asking together.</p>
+        <a class="text-link" href="/about/">Our approach <Icon name="diagonal" size={17} /></a>
+      </div>
+    </div>
+  </section>
+  <Invite />
+</Base>

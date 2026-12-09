@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import Icon from '../../components/Icon.astro';
+import { programs, programDate, type Program } from '../../data/content';
+
+export function getStaticPaths() {
+  return programs.map((program) => ({ params: { slug: program.slug }, props: { program } }));
+}
+interface Props { program: Program }
+const { program } = Astro.props;
+const calendar = programDate(program.date);
+---
+<Base title={program.title} description={program.summary} image={program.cover.src} imageAlt={program.cover.alt} noindex={program.status === 'concept'}>
+  <article class="wrap detail detail-split event-detail">
+    <a class="text-link back-link" href={program.phase === 'past' ? '/events/#past' : '/events/'}><Icon name="back" size={17} /> What’s on</a>
+    <header class="detail-header">
+      <p class="eyebrow section-label"><span></span>{program.category}{program.status === 'concept' && <> · {program.phase === 'past' ? 'Sample archive entry' : 'Program concept'}</>}</p>
+      <h1>{program.title}</h1>
+      <p class="detail-summary">{program.summary}</p>
+    </header>
+    <div class="detail-cover"><Gallery items={[program.cover]} priority /></div>
+    <div class="detail-story">
+      <dl class="detail-facts">
+        <div><dt>Date</dt><dd>{program.date ? <time datetime={program.date}>{calendar}</time> : program.phase === 'past' ? 'To be added' : calendar}</dd></div>
+        <div><dt>Venue</dt><dd>{program.location ?? (program.phase === 'past' ? 'To be added' : 'To be announced')}</dd></div>
+      </dl>
+      <div class="detail-prose">
+        <h2>{program.phase === 'past' ? 'Documentation' : 'About the program'}</h2>
+        {program.body.map((paragraph) => <p>{paragraph}</p>)}
+        {program.phase === 'upcoming' && (
+          program.registrationUrl ? (
+            <a class="button button-dark" href={program.registrationUrl}>Register or RSVP <Icon name="diagonal" /></a>
+          ) : <p class="eyebrow registration-status">Registration details to be announced</p>
+        )}
+      </div>
+    </div>
+    {program.gallery && program.gallery.length > 0 && <div class="detail-gallery"><Gallery items={program.gallery} title="Program images" /></div>}
+  </article>
+</Base>

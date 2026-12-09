@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { collaborationAreas } from '../data/content';
+import { site } from '../data/site';
+
+const { email, endpoint } = site.contact;
+const description = 'Work with Art Lounge on exhibitions, shared research, public programs, and cross-disciplinary projects.';
+---
+<Base title="Collaborate" description={description}>
+  <section class="wrap collaborate-hero" aria-labelledby="collaborate-title">
+    <p class="eyebrow section-label"><span></span>Collaborate</p>
+    <div class="collaborate-hero-inner">
+      <h1 id="collaborate-title">Let’s work<br /> <em>together.</em></h1>
+      <div>
+        <p>Bring us an idea, a question, or a place where something could happen. We’re interested in what we can develop together.</p>
+        <a class="button button-dark" href="#inquiries">Collaboration inquiries <Icon name="down" size={18} /></a>
+      </div>
+    </div>
+  </section>
+  <section class="collaboration-areas" aria-labelledby="areas-title">
+    <div class="wrap collaboration-inner">
+      <div>
+        <p class="eyebrow section-label"><span></span>Ways to work together</p>
+        <h2 id="areas-title">Where we<br /><em>could start.</em></h2>
+      </div>
+      <div class="collaboration-list">
+        {collaborationAreas.map(({ title, body }) => (
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="wrap inquiry" id="inquiries" aria-labelledby="inquiry-title">
+    <div>
+      <p class="eyebrow section-label"><span></span>Inquiries</p>
+      <h2 id="inquiry-title">Start a <em>conversation.</em></h2>
+      <p>Tell us a little about your practice or organization, what you’re thinking about, and where you’d like to take it.</p>
+    </div>
+    <div class="inquiry-panel">
+      {endpoint && (
+        <form method="post" action={endpoint} class="inquiry-form">
+          <label>Name <input name="name" autocomplete="name" required /></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required /></label>
+          <label>Organization <span>(optional)</span> <input name="organization" autocomplete="organization" /></label>
+          <label>Your idea <textarea name="message" rows="5" required></textarea></label>
+          <button type="submit" class="button button-dark">Send inquiry <Icon name="diagonal" size={18} /></button>
+        </form>
+      )}
+      {email && <a class="text-link contact-link" href={`mailto:${email}`}>{email} <Icon name="diagonal" size={17} /></a>}
+      {!email && !endpoint && (
+        <div class="inquiry-status">
+          <p class="eyebrow section-label"><span></span>Contact details forthcoming</p>
+          <p>Collaboration inquiries will open when Art Lounge’s contact details are published.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

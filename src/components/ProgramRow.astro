@@ -1,0 +1,26 @@
+---
+import { programDate, type Program } from '../data/content';
+import Icon from './Icon.astro';
+
+interface Props { program: Program; showArtwork?: boolean }
+const { program, showArtwork = false } = Astro.props;
+const date = programDate(program.date);
+---
+<article class:list={['program', showArtwork && 'program-with-art']}>
+  <a href={`/events/${program.slug}/`} class="program-row">
+    {showArtwork && (
+      <div class="program-thumb art-window">
+        <img src={program.cover.src} alt={program.cover.alt} width={program.cover.width} height={program.cover.height} loading="lazy" decoding="async" />
+      </div>
+    )}
+    <div class="program-date eyebrow">
+      {program.date ? <time datetime={program.date}>{date}</time> : program.status === 'concept' ? 'Program concept' : date}
+    </div>
+    <div class="program-content">
+      <p class="eyebrow">{program.category}{program.location && <> · {program.location}</>}</p>
+      <h3>{program.title}</h3>
+      <p class="program-summary">{program.summary}</p>
+    </div>
+    <span class="round-link"><Icon name="diagonal" /></span>
+  </a>
+</article>

@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../data/content';
+
+const filterOptions = ['All projects', ...new Set(projects.map((project) => project.category))];
+const description = 'Exhibitions, installations, and creative exchanges in development. The archive opens with a series of clearly labeled project concepts.';
+---
+<Base title="Projects & Archive" description={description}>
+  <PageIntro label="Projects & Archive" title="An open" accent="archive." description={description} />
+  <section id="archive" class="wrap archive-index" aria-labelledby="project-list-title">
+    <h2 class="visually-hidden" id="project-list-title">Project archive</h2>
+    <project-filter>
+      <div class="filter-bar" hidden>
+        <div class="filter-options" role="group" aria-label="Filter projects by category">
+          {filterOptions.map((option, index) => (
+            <button type="button" data-filter={index ? option : ''} aria-pressed={index === 0}>{option}</button>
+          ))}
+        </div>
+        <p class="eyebrow filter-count" aria-live="polite"></p>
+      </div>
+      <div class="project-grid full-archive-grid">
+        {projects.map((project) => <ProjectCard project={project} />)}
+      </div>
+    </project-filter>
+  </section>
+</Base>
+
+<script>
+  class ProjectFilter extends HTMLElement {
+    connectedCallback() {
+      const bar = this.querySelector<HTMLElement>('.filter-bar')!;
+      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+      const projects = Array.from(this.querySelectorAll<HTMLElement>('[data-category]'));
+      const count = this.querySelector('.filter-count')!;
+
+      function update() {
+        const query = new URLSearchParams(window.location.search).get('category')?.toLowerCase();
+        const active = buttons.find((button) => button.dataset.filter?.toLowerCase() === query) ?? buttons[0];
+        buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === active)));
+        projects.forEach((project) => {
+          project.hidden = Boolean(active.dataset.filter && project.dataset.category !== active.dataset.filter);
+        });
+        const visible = projects.filter((project) => !project.hidden).length;
+        count.textContent = `${visible} ${visible === 1 ? 'project' : 'projects'}`;
+      }
+
+      function select(button: HTMLButtonElement) {
+        const url = new URL(window.location.href);
+        const category = button.dataset.filter;
+        if (category) url.searchParams.set('category', category.toLowerCase());
+        else url.searchParams.delete('category');
+        if (url.href !== window.location.href) window.history.pushState(null, '', url);
+        update();
+      }
+
+      buttons.forEach((button) => button.addEventListener('click', () => select(button)));
+      window.addEventListener('popstate', update);
+      update();
+      bar.hidden = false;
+    }
+  }
+  customElements.define('project-filter', ProjectFilter);
+</script>

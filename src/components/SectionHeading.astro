@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  title: string;
+  accent?: string;
+  id: string;
+  link?: { href: string; label: string };
+}
+const { label, title, accent, id, link } = Astro.props;
+---
+<div class="section-heading">
+  <div>
+    <p class="eyebrow section-label"><span></span>{label}</p>
+    <h2 class="section-title" id={id}>{title}{accent && <> <em>{accent}</em></>}</h2>
+  </div>
+  {link && <a class="text-link" href={link.href}>{link.label} <Icon name="diagonal" size={17} /></a>}
+</div>
